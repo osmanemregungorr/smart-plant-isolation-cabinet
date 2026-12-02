@@ -1,0 +1,20 @@
+
+ID,Category,Component,Model or Specification,Function,Status
+1,Controller,Microcontroller,ESP32,Central system control,Firmware supported
+2,Sensor,Temperature and humidity sensor,DHT22,Environmental monitoring,Firmware supported
+3,Sensor,Ambient light sensor,BH1750,Light intensity measurement,Firmware supported
+4,Sensor,Soil moisture sensor,Analog,Soil moisture measurement,Firmware supported
+5,Actuator,Blower fan,Not verified,Air circulation,Firmware supported
+6,Actuator,Secondary fan,Not verified,Ventilation,Firmware supported
+7,Actuator,Water pump,Not verified,Automatic irrigation,Firmware supported
+8,Actuator,Grow light,LED,Plant illumination,Firmware supported
+9,Switching,Relay outputs,Active-low control,Actuator switching,Firmware supported
+10,Display,LCD,16x2 I2C 0x27,Local information display,Firmware supported
+11,Input,Push button,Not verified,Local user input,Firmware supported
+12,Power,DC power supply,12 V,Prototype power supply,Report documented
+13,Filtration,HEPA filter,Not verified,Air filtration,Design documented
+14,Sensor,Dust sensor,Not verified,Particle monitoring,Design documented
+15,Cooling,Peltier module,Not verified,Thermoelectric cooling,Design documented
+16,Sensor,Water level sensor,Not verified,Water level monitoring,Not enabled in firmware
+17,Actuator,Humidifier,Not verified,Humidity control,Design documented
+18,Display,OLED,Not verified,Information display,Design documented

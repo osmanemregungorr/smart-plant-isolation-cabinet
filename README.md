@@ -33,20 +33,22 @@ The project explores the integration of embedded software, electronics, automati
 - Local information display
 - Temperature control using hysteresis
 
+
 ## System Architecture
 
-```mermaid
-flowchart TD
-    A[DHT22] --> E[ESP32]
-    B[BH1750] --> E
-    C[Soil Moisture Sensor] --> E
-    E --> F[Relay Module]
-    E --> G[LCD Display]
-    E <--> H[Blynk IoT]
-    F --> I[Ventilation Fan]
-    F --> J[Water Pump]
-    F --> K[LED Lighting]
-```
+<p align="center">
+  <img src="images/system-architecture.svg"
+       alt="Smart Plant Isolation Cabinet System Architecture"
+       width="100%">
+</p>
+
+The diagram illustrates the functional architecture of
+the ESP32-based system, including sensor inputs,
+automated control logic, relay-controlled actuators,
+local display, and remote IoT communication.
+
+This is a functional block diagram, not an electrical
+wiring schematic.
 
 ## Hardware
 
@@ -151,3 +153,41 @@ No open-source license has been granted.
 [Engineering Portfolio](https://osmanemregungorr.github.io/)
 
 </div>
+
+
+## Build Verification
+
+The reconstructed firmware was successfully compiled on December 2, 2026.
+
+| Parameter | Result |
+| --- | --- |
+| IDE | Arduino IDE 2.3.10 |
+| Target board | ESP32 Dev Module |
+| Compilation | Successful |
+| Program storage | 942,727 bytes (71%) |
+| Global variable memory | 49,148 bytes (14%) |
+| Compilation errors | 0 |
+| Compatibility warnings | 1 |
+
+### Compatibility Adjustment
+
+The LCD initialization was updated from `lcd.begin()` to
+`lcd.begin(16, 2)` to match the installed LiquidCrystal I2C
+library API.
+
+### Known Limitations
+
+- LiquidCrystal I2C reports an AVR architecture compatibility warning.
+- The reconstructed firmware has not been retested on physical hardware.
+- Water-level protection remains disabled in the original control logic.
+
+## Technical Documentation
+
+The original academic project report provides detailed
+information about the system design, hardware components,
+development process, and implementation.
+
+- [Technical Project Report (Turkish, PDF)](docs/technical-report-tr.pdf)
+- [Hardware Documentation](hardware/README.md)
+- [Bill of Materials (BOM)](hardware/bill-of-materials.csv)
+- [Firmware and Build Instructions](firmware/README.md)

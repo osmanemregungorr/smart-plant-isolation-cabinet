@@ -1,0 +1,273 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="760"
+     viewBox="0 0 1200 760">
+
+  <title>Smart Plant Isolation Cabinet - System Architecture</title>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: Arial, Helvetica, sans-serif;
+        fill: #1d1d1f;
+      }
+
+      .heading {
+        font-size: 30px;
+        font-weight: 700;
+      }
+
+      .subtitle {
+        font-size: 15px;
+        fill: #64748b;
+      }
+
+      .section {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        fill: #64748b;
+      }
+
+      .label {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .detail {
+        font-size: 12px;
+        fill: #64748b;
+      }
+
+      .input {
+        fill: #f0fdf4;
+        stroke: #86cba0;
+        stroke-width: 1.5;
+      }
+
+      .output {
+        fill: #fff7ed;
+        stroke: #fdba74;
+        stroke-width: 1.5;
+      }
+
+      .controller {
+        fill: #eff6ff;
+        stroke: #0071e3;
+        stroke-width: 2;
+      }
+
+      .connection {
+        fill: none;
+        stroke: #64748b;
+        stroke-width: 1.8;
+        marker-end: url(#arrow);
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+
+  <rect width="1200" height="760"
+        rx="24" fill="#f5f5f7"/>
+
+  <rect x="20" y="20" width="1160" height="720"
+        rx="20" fill="#ffffff" stroke="#e5e7eb"/>
+
+  <!-- Header -->
+
+  <text x="600" y="66" text-anchor="middle"
+        class="heading">Smart Plant Isolation Cabinet</text>
+
+  <text x="600" y="94" text-anchor="middle"
+        class="subtitle">
+    Embedded System Architecture
+  </text>
+
+  <line x1="60" y1="115" x2="1140" y2="115"
+        stroke="#e5e7eb"/>
+
+  <!-- IoT Platform -->
+
+  <rect x="460" y="140" width="280" height="75"
+        rx="12" class="controller"/>
+
+  <text x="600" y="170" text-anchor="middle"
+        class="label">Blynk IoT Platform</text>
+
+  <text x="600" y="192" text-anchor="middle"
+        class="detail">Remote monitoring and control</text>
+
+  <path d="M600 215 V275"
+        class="connection"
+        stroke-dasharray="6 5"
+        marker-start="url(#arrow)"/>
+
+  <text x="615" y="248" class="detail">Wi-Fi</text>
+
+  <!-- Section Labels -->
+
+  <text x="200" y="260" text-anchor="middle"
+        class="section">INPUTS</text>
+
+  <text x="1000" y="260" text-anchor="middle"
+        class="section">OUTPUTS</text>
+
+  <!-- Input Components -->
+
+  <rect x="70" y="285" width="260" height="65"
+        rx="10" class="input"/>
+
+  <text x="200" y="311" text-anchor="middle"
+        class="label">DHT22</text>
+
+  <text x="200" y="333" text-anchor="middle"
+        class="detail">Temperature / Humidity</text>
+
+  <rect x="70" y="370" width="260" height="65"
+        rx="10" class="input"/>
+
+  <text x="200" y="396" text-anchor="middle"
+        class="label">BH1750</text>
+
+  <text x="200" y="418" text-anchor="middle"
+        class="detail">Ambient Light / I2C</text>
+
+  <rect x="70" y="455" width="260" height="65"
+        rx="10" class="input"/>
+
+  <text x="200" y="481" text-anchor="middle"
+        class="label">Soil Moisture Sensor</text>
+
+  <text x="200" y="503" text-anchor="middle"
+        class="detail">Analog Measurement</text>
+
+  <rect x="70" y="540" width="260" height="65"
+        rx="10" class="input"/>
+
+  <text x="200" y="566" text-anchor="middle"
+        class="label">Physical Button</text>
+
+  <text x="200" y="588" text-anchor="middle"
+        class="detail">Digital Input</text>
+
+  <!-- ESP32 Controller -->
+
+  <rect x="450" y="275" width="300" height="340"
+        rx="18" class="controller"/>
+
+  <text x="600" y="345" text-anchor="middle"
+        font-size="38" font-weight="700"
+        fill="#0071e3">ESP32</text>
+
+  <text x="600" y="375" text-anchor="middle"
+        class="subtitle">Central Controller</text>
+
+  <line x1="490" y1="398" x2="710" y2="398"
+        stroke="#bfdbfe"/>
+
+  <text x="600" y="430" text-anchor="middle"
+        class="label">Sensor Processing</text>
+
+  <text x="600" y="465" text-anchor="middle"
+        class="label">Automation Logic</text>
+
+  <text x="600" y="500" text-anchor="middle"
+        class="label">Temperature Hysteresis</text>
+
+  <text x="600" y="535" text-anchor="middle"
+        class="label">Actuator Control</text>
+
+  <text x="600" y="580" text-anchor="middle"
+        class="detail">Arduino Framework / C++</text>
+
+  <!-- Input Connections -->
+
+  <path d="M330 317 H450" class="connection"/>
+  <path d="M330 402 H450" class="connection"/>
+  <path d="M330 487 H450" class="connection"/>
+  <path d="M330 572 H450" class="connection"/>
+
+  <!-- Output Components -->
+
+  <rect x="870" y="285" width="260" height="65"
+        rx="10" class="output"/>
+
+  <text x="1000" y="311" text-anchor="middle"
+        class="label">Blower Fan</text>
+
+  <text x="1000" y="333" text-anchor="middle"
+        class="detail">Air Circulation</text>
+
+  <rect x="870" y="370" width="260" height="65"
+        rx="10" class="output"/>
+
+  <text x="1000" y="396" text-anchor="middle"
+        class="label">Secondary Fan</text>
+
+  <text x="1000" y="418" text-anchor="middle"
+        class="detail">Additional Ventilation</text>
+
+  <rect x="870" y="455" width="260" height="65"
+        rx="10" class="output"/>
+
+  <text x="1000" y="481" text-anchor="middle"
+        class="label">Water Pump</text>
+
+  <text x="1000" y="503" text-anchor="middle"
+        class="detail">Automated Irrigation</text>
+
+  <rect x="870" y="540" width="260" height="65"
+        rx="10" class="output"/>
+
+  <text x="1000" y="566" text-anchor="middle"
+        class="label">Grow Light</text>
+
+  <text x="1000" y="588" text-anchor="middle"
+        class="detail">Plant Illumination</text>
+
+  <!-- Output Connections -->
+
+  <path d="M750 317 H870" class="connection"/>
+  <path d="M750 402 H870" class="connection"/>
+  <path d="M750 487 H870" class="connection"/>
+  <path d="M750 572 H870" class="connection"/>
+
+  <text x="810" y="305" text-anchor="middle"
+        class="detail">Relay</text>
+
+  <text x="810" y="390" text-anchor="middle"
+        class="detail">Relay</text>
+
+  <text x="810" y="475" text-anchor="middle"
+        class="detail">Relay</text>
+
+  <text x="810" y="560" text-anchor="middle"
+        class="detail">Relay</text>
+
+  <!-- LCD Interface -->
+
+  <path d="M600 615 V640" class="connection"/>
+
+  <rect x="460" y="640" width="280" height="55"
+        rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <text x="600" y="663" text-anchor="middle"
+        class="label">16 x 2 I2C LCD</text>
+
+  <text x="600" y="682" text-anchor="middle"
+        class="detail">Local Information Display</text>
+
+  <!-- Footer -->
+
+  <text x="600" y="721" text-anchor="middle"
+        font-size="11" fill="#94a3b8">
+    Ege University | Mechatronics Graduation Project | 2026
+  </text>
+
+</svg>
